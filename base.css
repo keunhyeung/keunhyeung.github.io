@@ -1,0 +1,34 @@
+/* Shared by every page of the site: the title font, colours, the reset and the page gutter.
+   Link this first, then the stylesheets of the page itself. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/fonts/instrument-serif.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+:root {
+  color-scheme: dark;
+  --paper: #070708;
+  --ink: #f6f4ef;
+  --muted: #a4a4a8;
+  --accent: #ff792e;
+  --rule: #303033;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --gutter: max(6vw, (100vw - 1320px) / 2);
+  --rail-size: 110px;
+}
+* { box-sizing: border-box; }
+/* A phone turned sideways must not enlarge the text on its own. */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; font: inherit; cursor: pointer; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+img, svg { max-width: 100%; }
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+::selection { color: #090909; background: var(--accent); }
+.wrap { width: 100%; padding-inline: var(--gutter); }
