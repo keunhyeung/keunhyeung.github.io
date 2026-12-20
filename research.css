@@ -1,0 +1,39 @@
+/* Research: each study is a short entry with its venue linked beside the topic. */
+#lab .study { margin-top: calc(1.35 * var(--body)); }
+#lab .study h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  color: var(--ink);
+  font: 650 var(--body)/1.5 var(--sans);
+  letter-spacing: -.03em;
+  word-break: keep-all;
+}
+#lab .study h3 a {
+  color: var(--accent);
+  font-size: .86em;
+  font-weight: 560;
+  letter-spacing: -.012em;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+#lab .study h3 a:hover { color: var(--ink); }
+#lab .study p { margin-top: .3em; }
+/* The closing paragraph follows the last study at the same distance as a new entry. */
+#lab .study + p { margin-top: calc(1.35 * var(--body) + 4px); }
+/* The fourth study continues the list, so its row follows without the usual gap. */
+#lab .row.tight { margin-top: 0; }
+#lab .row.tight > aside { padding-top: calc(1.35 * var(--body) + 7px); }
+#lab .grad-lab { max-width: 460px; }
+#lab .gaksital { max-width: 340px; }
+/* The page shows the scene itself. The frame and the source note stay in the full capture. */
+#lab .gaksital .zoom { aspect-ratio: 499/283; }
+#lab .gaksital .zoom img { width: 104.01%; max-width: none; margin: -.8% 0 0 -1.6%; }
+#lab .gaksital .zoom:hover img { transform: none; }
+@media (max-width: 900px) {
+  #lab .row.tight > aside { padding-top: 0; }
+  #lab .grad-lab { max-width: 380px; }
+  #lab .gaksital { max-width: 460px; }
+}

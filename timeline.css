@@ -1,0 +1,76 @@
+.timeline {
+  --rail: #68696d;
+  --signal: var(--accent);
+  --sheet: #0b0b0d;
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  height: var(--rail-size);
+  display: grid;
+  align-items: center;
+  background: var(--sheet);
+  border-block: 1px solid #29292c;
+  user-select: none;
+}
+.track {
+  --progress: 0;
+  --axis: 35px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  isolation: isolate;
+  position: relative;
+  touch-action: pan-y;
+}
+.track::before, .track::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  left: 10%;
+  top: var(--axis);
+  width: 80%;
+  height: 1px;
+  background: #4b4c50;
+}
+.track::after { background: var(--signal); width: calc(80% * var(--progress)); }
+.track a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  color: #c1c1c6;
+  gap: 28px;
+  font: 500 .91rem/19px var(--sans);
+  letter-spacing: -.02em;
+  transition: color .25s;
+}
+.track time { font: 500 1rem/21px var(--mono); letter-spacing: .014em; }
+.track a::before, .track a::after {
+  content: "";
+  position: absolute;
+  top: var(--axis); left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+}
+.track a::before { width: 7px; height: 7px; background: #939498; box-shadow: 0 0 0 4px var(--sheet); }
+.track a::after { width: 18px; height: 18px; border: 1px solid var(--signal); opacity: 0; transition: opacity .2s; }
+.track a:is(:hover, [aria-current], .is-preview) { color: var(--signal); }
+.track a:is(:hover, [aria-current], .is-preview)::before { background: var(--signal); }
+.track a:is(:hover, [aria-current], .is-preview)::after { opacity: 1; }
+.track a[aria-current] span { font-weight: 640; }
+.track.is-scrubbing, .track.is-scrubbing a { cursor: ew-resize; }
+.track.is-scrubbing a:not(.is-preview) { color: var(--muted); }
+.track.is-scrubbing a:not(.is-preview)::after { opacity: 0; }
+.track.is-scrubbing a:not(.is-preview)::before { background: #939498; }
+.chapter[id] { scroll-margin-top: var(--timeline-offset, calc(var(--rail-size) + 16px)); }
+@media (max-width: 740px) {
+  .timeline { padding-inline: 6px; }
+  .track { --axis: 28px; }
+  .track a { gap: 19px; font-size: .78rem; line-height: 18px; letter-spacing: -.04em; word-break: keep-all; }
+  .track time { font-size: .85rem; line-height: 18px; }
+  .track a::before { width: 6px; height: 6px; }
+  .track a::after { width: 14px; height: 14px; }
+}
+@media (max-width: 350px) {
+  .track a { font-size: .75rem; }
+  .timeline { padding-inline: 1px; }
+}

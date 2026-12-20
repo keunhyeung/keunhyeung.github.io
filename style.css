@@ -1,0 +1,201 @@
+/* The first screen, chapter headings, the ending and the picture viewer of the essay page.
+   Fonts, colours and the reset are in base.css. */
+.ending a {
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+  background: transparent; border-radius: 50px; border: 1px solid #ffffff57; letter-spacing: -.03em;
+  transition: border-color .2s, color .2s, background .2s, transform .2s;
+}
+.ending a:hover { color: var(--accent); border-color: var(--accent); }
+
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: 53% 47%; align-items: center;
+  min-height: max(535px, 100vh - var(--rail-size));
+  min-height: max(535px, 100svh - var(--rail-size));
+  background: radial-gradient(ellipse at 76% 56%, #151618 0%, #0b0b0d 27%, transparent 55%), #050506;
+  padding-block: clamp(42px, 7vh, 92px);
+}
+.hero-orbits { z-index: -1; }
+.intro { position: relative; min-width: 0; }
+h1, .ending h2 { font: 400 min(11vw, 165px)/1.04 var(--serif); letter-spacing: -.049em; margin-left: -.025em; }
+h1 span, .ending h2 span { color: var(--accent); }
+.subtitle {
+  margin-top: clamp(14px, 2.8vh, 32px);
+  color: var(--accent); font-size: clamp(1.7rem, 2.7vw, 2.65rem);
+  line-height: 1.22; font-weight: 660; letter-spacing: -.052em;
+}
+.lead {
+  color: #c4c3c5; margin-top: 14px; word-break: keep-all;
+  font-size: clamp(1rem, 1.31vw, 1.2rem); line-height: 1.7; letter-spacing: -.025em;
+}
+.machine { position: relative; min-width: 0; justify-self: end; width: 100%; }
+.machine img { display: block; width: 100%; height: auto; }
+.machine .gear-art { position: relative; }
+.gear-art canvas, .gear-annotations { position: absolute; display: block; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gear-art canvas { object-fit: contain; filter: drop-shadow(0 9px 18px #0009); }
+.gear-art.is-drawn img { opacity: 0; }
+.gear-annotations { overflow: visible; }
+.gear-note { fill: currentColor; color: #e5edf6; }
+.gear-note-self { color: var(--accent); }
+.gear-note-llm { color: #69afff; }
+.gear-annotations text { font: 580 44px var(--sans); letter-spacing: -.025em; paint-order: stroke; stroke: #0a0a0c; stroke-width: 4px; }
+.gear-annotations .gear-note-llm text { font-size: 42px; letter-spacing: .01em; }
+.gear-line { fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.motion {
+  position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; border-radius: 50%; padding: 0;
+  background: #08080a8f; color: var(--ink); border: 1px solid #ffffff4a; transition: color .2s, border-color .2s;
+}
+.motion svg { display: block; margin: auto; }
+.motion:hover { color: var(--accent); border-color: currentColor; }
+.motion:not(.stopped) .play, .motion.stopped .pause { display: none; }
+
+/* Chapter typography */
+.chapter h2 {
+  display: block; word-break: keep-all;
+  font: 670 clamp(2.25rem, 3.75vw, 3.65rem)/.52 var(--sans);
+  letter-spacing: -.062em; color: var(--ink);
+}
+.period, .subject { display: inline-block; vertical-align: middle; font: 500 .88rem/1.3 var(--mono); letter-spacing: .055em; color: var(--accent); }
+.subject { font-family: var(--sans); margin-left: 13px; text-transform: uppercase; font-weight: 550; font-size: .78rem; letter-spacing: .14em; color: #aaa9ae; }
+
+.chapter h2 .chapter-name { display: block; margin-top: 15px; line-height: 1.17; }
+.ending { padding-block: clamp(56px, 7vw, 108px); background: #050506; }
+.ending .wrap { display: grid; grid-template-columns: 49% 51%; align-items: center; }
+.ending h2 { font-size: clamp(4.4rem, 8.5vw, 8.5rem); }
+.ending-copy p { font-size: clamp(1.1rem, 1.6vw, 1.5rem); font-weight: 560; line-height: 1.5; margin-top: 18px; letter-spacing: -.045em; word-break: keep-all; }
+.ending-copy .ending-note {
+  max-width: 31em; margin-top: 22px; color: #b4b4b8;
+  font-size: clamp(.97rem, 1.13vw, 1.06rem); font-weight: 400; line-height: 1.75; letter-spacing: -.022em;
+}
+.ending-copy .ending-note + p { margin-top: 14px; }
+.ending a { justify-self: start; margin-top: 26px; font-size: .94rem; padding: 13px 24px; }
+/* The figure sits beside the text and the button together, centred on both. */
+.bridge { position: relative; grid-column: 2; grid-row: 1 / span 2; }
+.bridge picture { display: block; }
+.bridge img { display: block; width: 100%; height: auto; }
+/* The moving layer over the drawing. It stays hidden until the figure comes into view, and for readers
+   who asked for less motion. Lengths inside it are in the drawing's own units. */
+.bridge .signal { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; mix-blend-mode: screen; }
+.bridge .signal.compact { display: none; }
+.bridge .halo, .bridge .pulse { opacity: 0; }
+.bridge .mark { fill: none; stroke: #ffe0a7; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 5 95; }
+.bridge .pulse { --run: 460px; --dir: 1; --from: #faf8f1; }
+.bridge .pulse.back { --dir: -1; --from: #5ba6ff; }
+
+/* Individual image viewer */
+html:has(#viewer[open]) { overflow: hidden; }
+#viewer { background: #111113; color: var(--ink); border: 1px solid var(--rule); padding: 14px 20px 16px; max-width: none; max-height: 96dvh; width: min(92vw, 1100px); }
+#viewer::backdrop { background: #000d; backdrop-filter: blur(12px); }
+#viewer .tools { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
+#viewer .tools button { display: block; width: 38px; height: 38px; padding: 0; border: 1px solid #ffffff63; border-radius: 50%; background: transparent; font: 300 28px/1 var(--sans); }
+#viewer .tools button[hidden] { display: none; }
+#viewer .image-window { background: #080809; }
+/* A picture always opens whole: as tall as the dialog allows, never taller. */
+#viewer img { display: block; max-width: 100%; width: auto; max-height: 70vh; max-height: calc(96dvh - 150px); margin-inline: auto; }
+/* One that holds more detail than fits can be enlarged to the width of the window and scrolled (app.js). */
+#viewer .image-window.can-enlarge img { cursor: zoom-in; }
+#viewer .image-window.enlarged { max-height: 70vh; max-height: calc(96dvh - 150px); overflow: auto; }
+#viewer .image-window.enlarged img { width: min(100%, var(--natural, 100%)); max-width: none; max-height: none; cursor: zoom-out; }
+#viewer .image-window.enlarged::-webkit-scrollbar { width: 10px; height: 10px; }
+#viewer .image-window.enlarged::-webkit-scrollbar-thumb { background: #77777c; border-radius: 5px; }
+#viewer .image-window.enlarged::-webkit-scrollbar-track { background: #1c1c1f; }
+.image-meta { text-align: center; padding-top: 16px; font: 500 .97rem/1.5 var(--sans); letter-spacing: -.02em; word-break: keep-all; }
+.image-meta small { display: block; color: var(--muted); font-weight: 400; font-size: .9em; }
+#viewer .image-meta small a { margin-left: 0; }
+.image-meta small b { color: var(--accent); font-weight: 650; }
+
+/* Between a phone and a small laptop the text column beside the gears is narrow, and each of the two
+   sentences takes two lines. Balancing them avoids a last line of one word. */
+@media (min-width: 741px) and (max-width: 1000px) { .lead { text-wrap: balance; } }
+@media (max-width: 1000px) {
+  :root { --gutter: 4.5vw; }
+  .lead { max-width: 91%; }
+  .lead br { display: none; }
+}
+@media (max-width: 900px) {
+  .chapter.wrap { padding-inline: max(var(--gutter), (100vw - 660px) / 2); }
+  .chapter h2 { font-size: clamp(2rem, 5.2vw, 3.25rem); }
+  .gear-annotations text, .gear-annotations .gear-note-llm text { font-size: 53px; }
+}
+@media (max-width: 740px) {
+  :root { --gutter: max(20px, 5.5vw); --rail-size: 84px; }
+  .hero {
+    grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center;
+    min-height: max(560px, 100svh - var(--rail-size)); padding-block: 32px 25px;
+    row-gap: clamp(30px, 6.5svh, 64px); background: radial-gradient(ellipse at 55% 72%, #141518, transparent 60%), #050506;
+  }
+  .intro { width: min(100%, 460px); text-align: center; }
+  .hero-orbits { mask-image: linear-gradient(transparent 46%, black 61%); }
+  h1 { font-size: min(20.1vw, 103px); line-height: .97; }
+  .subtitle { font-size: clamp(1.42rem, 5.8vw, 1.85rem); margin-top: 19px; }
+  .lead { font-size: 1rem; text-wrap: balance; margin: 11px auto 0; line-height: 1.6; max-width: 345px; }
+  .lead br { display: inline; }
+  /* The plate has empty margins, so on a phone it may run past the text column to let the gears fill the width. */
+  .machine { justify-self: center; width: min(107vw, 50svh, 430px); }
+  .gear-annotations text, .gear-annotations .gear-note-llm text { font-size: 55px; }
+  .motion { bottom: -5px; right: 9%; width: 36px; height: 36px; }
+  .period { font-size: .82rem; }
+  .subject { font-size: .75rem; }
+  .chapter h2 .chapter-name { margin-top: 10px; }
+  .ending .wrap { grid-template-columns: 1fr; text-align: center; justify-items: center; gap: 28px; }
+  .ending-copy .ending-note { margin-inline: auto; text-wrap: balance; }
+  .ending a { margin-top: 0; justify-self: center; }
+  .ending h2 { font-size: min(18vw, 108px); }
+  /* A phone gets the drawing with shorter shafts, so the head, the ring and the chip come out larger. */
+  .bridge { grid-column: auto; grid-row: auto; width: min(100%, 440px); }
+  .bridge .signal.wide { display: none; }
+  .bridge .signal.compact { display: block; }
+  .bridge .signal.compact .pulse { --run: 236px; }
+  #viewer { width: 96vw; padding: 10px; }
+  .image-meta { padding-top: 12px; font-size: .9rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes resolve { from { opacity: 0; transform: translate(20px,8px) scale(.93); } to { opacity: 1; transform: none; } }
+  @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  /* The closing drawing, one 10 s cycle. Until 4 s the left shaft turns slowly and the right one fast.
+     From 5 s to 9 s they turn in step and the ring glows. In that stretch one signal crosses from the head
+     to the chip and one comes back; each goes out of sight inside the ring and comes out orange.
+     The stripes repeat every 9 units, so both shafts end the cycle a whole number of stripes on. */
+  @keyframes shaft-slow {
+    0% { transform: translateX(0); } 40% { transform: translateX(9px); } 50% { transform: translateX(13.5px); }
+    90% { transform: translateX(40.5px); } 100% { transform: translateX(45px); }
+  }
+  @keyframes shaft-fast {
+    0% { transform: translateX(0); } 40% { transform: translateX(45px); } 50% { transform: translateX(54px); }
+    90% { transform: translateX(81px); } 100% { transform: translateX(90px); }
+  }
+  @keyframes ring-hold { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes ring-turn { to { stroke-dashoffset: -100; } }
+  @keyframes pass {
+    0%, 52% { opacity: 0; transform: translateX(0); fill: var(--from); }
+    53% { opacity: 1; transform: translateX(calc(var(--run) * var(--dir) * .0625)); }
+    58.4% { opacity: 1; transform: translateX(calc(var(--run) * var(--dir) * .4)); fill: var(--from); }
+    59.2% { opacity: 0; transform: translateX(calc(var(--run) * var(--dir) * .45)); fill: var(--from); }
+    61.6% { opacity: 0; transform: translateX(calc(var(--run) * var(--dir) * .6)); fill: #ff792e; }
+    62.4% { opacity: 1; transform: translateX(calc(var(--run) * var(--dir) * .65)); }
+    67% { opacity: 1; transform: translateX(calc(var(--run) * var(--dir) * .9375)); }
+    68%, 100% { opacity: 0; transform: translateX(calc(var(--run) * var(--dir))); fill: #ff792e; }
+  }
+  .intro > *, .chapter .seen { animation: arrive .72s cubic-bezier(.2,.7,.2,1) backwards; }
+  .subtitle { animation-delay: .08s; }
+  .lead { animation-delay: .14s; }
+  .machine { animation: resolve 1s cubic-bezier(.2,.7,.2,1) backwards; }
+  .gear-line { stroke-dasharray: 1; animation: trace .85s .48s ease-out backwards; }
+  .gear-note-self .gear-line { animation-delay: .6s; }
+  .gear-note-llm .gear-line { animation-delay: .72s; }
+  .bridge.arrived .signal { opacity: 1; transition: opacity .8s; }
+  .bridge.arrived .twist.slow { animation: shaft-slow 10s linear infinite; }
+  .bridge.arrived .twist.fast { animation: shaft-fast 10s linear infinite; }
+  .bridge.arrived .halo { animation: ring-hold 10s linear infinite; }
+  .bridge.arrived .mark { animation: ring-turn 2.6s linear infinite; }
+  .bridge.arrived .pulse { animation: pass 10s linear infinite backwards; }
+  .bridge.arrived .pulse.back { animation-delay: 2s; }
+  /* The pause button on the first screen holds this drawing too. Keep this after the rules above:
+     the animation shorthand there sets the play state, and the later rule of equal weight wins. */
+  .bridge.arrived.held .signal * { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

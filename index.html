@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchronizer. 국어국문학과에서 금융 AI까지</title>
+<meta name="description" content="시를 쓰다가 언어의 의미가 어디에서 오는지 궁금해졌습니다. 그 질문을 따라 국어국문학과에서 언어철학과 자연어처리를 거쳐 금융 AI까지 온 과정을 적었습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Synchronizer. 국어국문학과에서 금융 AI까지">
+<meta property="og:description" content="시를 쓰다가 언어의 의미가 어디에서 오는지 궁금해졌습니다. 그 질문을 따라 국어국문학과에서 금융 AI까지 온 과정을 적었습니다.">
+<meta property="og:site_name" content="Synchronizer.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image:alt" content="Synchronizer. 국어국문학과에서 금융 AI까지. 은색 기어와 파란색 기어 사이에 주황색 링이 놓인 그림">
+<!-- share:start -->
+<link rel="canonical" href="https://keunhyeung.github.io/">
+<meta property="og:url" content="https://keunhyeung.github.io/">
+<meta property="og:image" content="https://keunhyeung.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- share:end -->
+<meta name="theme-color" content="#050506">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="base.css?v=90ffc7d6">
+<link rel="stylesheet" href="style.css?v=c49058a7">
+<link rel="stylesheet" href="chapters.css?v=075bc17e">
+<script src="app.js?v=f7a23ebf" defer></script>
+<script src="gear-renderer.js?v=fcfe52aa" defer></script>
+<script src="synchronizer.js?v=69c6a9fd" defer></script>
+<link rel="stylesheet" href="timeline.css?v=7a1c10d5"><script defer src="timeline.js?v=8d768b15"></script>
+<script src="orbits.js?v=5635d086" defer></script>
+<link rel="stylesheet" href="research.css?v=419b18d6">
+<link rel="stylesheet" href="vectors.css?v=4d4e6b9a">
+</head>
+<body>
+
+<main id="top">
+<section class="hero wrap">
+<div class="intro">
+<h1 lang="en">Synchronizer<span>.</span></h1>
+<p class="subtitle">국어국문학과에서 금융 AI까지</p>
+<p class="lead">시를 쓰다가 언어의 의미가 어디에서 오는지 궁금해졌습니다. <br>지금은 사람과 AI 사이에서 그 의미를 맞추고 있습니다.</p>
+</div>
+<figure class="machine"><div class="gear-art">
+<img src="assets/gear.svg?v=e1adfe0a" width="1100" height="760" alt="크고 두꺼운 은색 기어(Human)와 파란색 기어(LLM) 사이에서 작고 얇은 주황색 링(It’s ME)이 두 기어의 회전 속도를 맞추는 모습">
+<canvas width="1100" height="760" aria-hidden="true"></canvas>
+<svg class="gear-annotations" viewBox="0 0 1100 760" preserveAspectRatio="xMidYMid meet" text-anchor="middle" aria-hidden="true">
+  <g class="gear-note gear-note-human">
+    <text x="146" y="122">Human</text>
+    <path class="gear-line" pathLength="1" d="M136 140 C133 178 163 186 166 236 M149 223 Q159 228 166 236 Q169 225 174 216"/>
+  </g>
+  <g class="gear-note gear-note-self">
+    <text x="546" y="142">It’s ME 🙂</text>
+    <path class="gear-line" pathLength="1" d="M546 158 C551 190 512 206 518 256 M503 241 Q512 247 518 256 Q521 245 526 238"/>
+  </g>
+  <g class="gear-note gear-note-llm">
+    <text x="930" y="58">LLM</text>
+    <path class="gear-line" pathLength="1" d="M930 74 C936 89 905 84 893 104 M909 95 Q900 100 893 104 Q894 96 894 85"/>
+  </g>
+</svg>
+<button type="button" hidden class="motion" aria-label="애니메이션 일시정지">
+<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path class="pause" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="play" d="M5 3v14l12-7z"/></svg>
+</button>
+</div></figure>
+</section><nav class="timeline wrap" aria-label="인생 연표"><div class="track"><a href="#school"><time>2015</time><span>학창 시절</span></a><a href="#college"><time>2018</time><span>국어국문학과</span></a><a href="#service"><time>2022</time><span>장교 복무</span></a><a href="#lab"><time>2024</time><span>AI 대학원</span></a><a href="#finance"><time>2026</time><span>금융 AI</span></a></div></nav>
+
+<section class="chapter greeting wrap" id="greeting" aria-label="인사말">
+<div class="row">
+<div class="copy">
+<p class="hello">안녕하세요! 방문해 주셔서 감사합니다.</p>
+<p>금융정보업체 에프앤가이드에서 AI 연구원으로 일하고 있는 <strong>박근형</strong>입니다. 명함에는 연구원이라고 적혀 있지만, 저는 스스로를 <strong class="accent">싱크로나이저</strong>라고 부릅니다. 제가 하는 일이 대규모 언어모델(LLM)과 사람 사이에서 둘의 맥락을 맞추는 것이라고 생각하기 때문입니다.</p>
+<p>대학원에서는 시와 방언, 소설, 옛 사진을 놓고 LLM이 어디에서 맥락을 놓치는지 연구했습니다. 지금은 금융 도메인에서, 같은 말이라도 맥락에 따라 해석이 달라지는 문제를 풀고 있습니다.</p>
+</div>
+<aside>
+<figure class="archive portrait">
+<img width="800" height="800" src="assets/photos/portrait.webp" alt="회색 셔츠를 입고 정면을 보며 옅게 웃는 글쓴이">
+</figure>
+<figure class="archive business-card capture">
+<button class="zoom" type="button" aria-label="에프앤가이드 명함 크게 보기"><img width="1424" height="784" src="assets/photos/business-card-masked.jpg" alt="에프앤가이드 명함. 연락처는 가렸습니다."></button>
+</figure>
+</aside>
+</div>
+</section>
+
+<section class="chapter wrap" id="school">
+<div class="row weave">
+<div class="copy">
+<h2><span class="period">2015–2018</span><span class="subject" lang="en">Literature</span><span class="chapter-name">학창 시절</span></h2>
+<p>중학교 때 보던 만화책에 주인공들이 나쓰메 소세키의 『마음』을 읽고 감동하는 장면이 있었습니다. 궁금해서 따라 읽었고, 글만으로 남의 마음속을 이렇게까지 들여다볼 수 있다는 것이 신기했습니다. 그 뒤로 다른 소설을 찾아 읽기 시작했고, 어느새 모든 글을 좋아하게 됐습니다.</p>
+<p class="fig-here">고등학교 독서 기록장을 보면 3년 동안 읽은 분량이 2만 쪽을 넘습니다. 쓰는 것도 좋아해서 김천고등학교 문예부 <strong>맥향</strong>에서 부장을 맡았고, 글로 상도 받았습니다.</p>
+<p>대학 전공은 고민할 여지가 없었습니다. 읽고 쓰는 삶을 살기 위해, 2018년 중앙대학교 국어국문학과에 입학했습니다.</p>
+</div>
+<aside>
+<div class="reading-pair">
+<figure class="bookplate"><a class="book-frame" href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=370982" rel="noreferrer" target="_blank" aria-label="나쓰메 소세키의 마음, 표지 출처 알라딘"><img alt="나쓰메 소세키 마음 표지" src="assets/kokoro.jpg" width="500" height="751"></a><figcaption>나쓰메 소세키, 『마음』<small>문예출판사, <a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=370982" target="_blank" rel="noreferrer">표지 출처</a></small></figcaption></figure>
+<figure class="archive reading-log"><button class="zoom" type="button" aria-label="고등학교 독서 기록장 크게 보기"><img loading="lazy" width="1050" height="1400" src="assets/photos/reading-log.webp" alt="고등학교 독서 기록장"></button><figcaption>고등학교 독서 기록장<small><time datetime="2017">2017년</time></small></figcaption></figure>
+</div>
+<div class="awards">
+<figure class="archive award-plaque"><button class="zoom" type="button" aria-label="김천시 공모전 대상 크게 보기"><img loading="lazy" width="1400" height="788" src="assets/photos/award-plaque.webp" alt="김천시 공모전 대상"></button><figcaption>김천시 공모전<small><b>대상</b>, <time datetime="2015">2015년</time></small></figcaption></figure>
+<figure class="archive award-certificate"><button class="zoom" type="button" aria-label="전국 고교생 우촌독서대상 대상 크게 보기"><img loading="lazy" width="788" height="1400" src="assets/photos/award-certificate.webp" alt="전국 고교생 우촌독서대상 대상"></button><figcaption>전국 고교생 우촌독서대상<small><b>대상</b>, <time datetime="2015">2015년</time></small></figcaption></figure>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="chapter wrap" id="college">
+<div class="row">
+<div class="copy">
+<h2><span class="period">2018–2022</span><span class="subject" lang="en">Language</span><span class="chapter-name">국어국문학과</span></h2>
+<p>대학에서는 문학 동아리에 들어가 시를 썼습니다.</p>
+<p>고등학교 때는 남의 글을 읽고 평하는 쪽이었는데, 서로의 시를 읽고 의견을 나누는 합평 때는 평을 받는 쪽이 됐습니다. 동아리원들은 제가 의도하지 않은 의미를 읽어 냈고, 왜 그렇게 읽었는지를 한 구절씩 짚어 가며 설명했습니다. 듣고 보면 일리가 있었습니다.</p>
+<p>쓴 사람도 모르는 의미가 시에 들어 있다면 <strong>그 의미는 누가 만든 걸까.</strong> 그것이 궁금했습니다.</p>
+</div>
+<aside>
+<figure class="archive poem-photo">
+<button class="zoom" type="button" aria-label="직접 쓴 시 일부 크게 보기"><img loading="lazy" width="499" height="299" src="assets/photos/poem.jpg" alt="직접 쓴 시의 일부를 찍은 사진"></button>
+<figcaption>직접 쓴 시의 일부</figcaption>
+</figure>
+</aside>
+</div>
+
+<div class="row weave">
+<div class="copy">
+<p class="fig-here">3학년 때 말의 의미가 무엇인지 알고 싶어서 철학자들의 글을 찾아 읽었습니다. 그중 비트겐슈타인의 후기 철학이 가장 설득력 있었습니다. 『철학적 탐구』에서 그는 말의 의미를 알고 싶으면 그 말이 어떻게 쓰이는지 보라고 합니다.</p>
+<p class="mid-here">얼음땡으로 설명하면 이렇습니다. “얼음!”을 외치면 술래는 그 사람을 잡을 수 없습니다. 그런데 얼음을 한 판에 세 번까지만 쓸 수 있는 동네라면, 네 번째 “얼음!”은 통하지 않습니다. 같은 말인데도 그렇습니다.</p>
+<p>‘얼음’의 뜻을 알려면 그 동네의 규칙을 알아야 합니다. 비트겐슈타인은 말과 그 말을 주고받으며 하는 일을 한데 묶어 ‘언어게임’이라고 불렀습니다.</p>
+<p>돌아보니 동아리원들도 제 시를 그렇게 읽고 있었습니다. 시에 나온 말이 평소에 어떻게 쓰이는지를 근거로 삼았고, 그래서 제가 의도하지 않은 의미까지 읽어 낼 수 있었습니다. <strong>시는 혼자 썼지만, 시에 쓴 말은 모두의 것이었습니다.</strong></p>
+<p>그 뒤로는 사람들이 왜 저와 다르게 읽는지보다, 서로의 머릿속을 들여다본 적도 없는 사람들이 어떻게 이만큼이나 말이 통하는지가 더 궁금해졌습니다.</p>
+<p>『철학적 탐구』에는 제가 좋아하는 구절이 있습니다.</p>
+<figure class="outlook lion later-here">
+<blockquote>
+<p>사자가 말을 할 수 있다고 해도, 우리는 사자를 이해할 수 없을 것이다.</p>
+<p class="original" lang="de">Wenn ein Löwe sprechen könnte, wir könnten ihn nicht verstehn.</p>
+</blockquote>
+</figure>
+<p>살아가는 모습이 전혀 다르면, 같은 말을 해도 그 말이 어느 상황에 쓰이는지 알 수 없기 때문입니다. 거꾸로 생각하면 사람끼리 이만큼 말이 통하는 것은 살아가는 모습이 서로 닮아서일 것입니다.</p>
+</div>
+<aside>
+<figure class="archive wittgenstein">
+<button class="zoom" type="button" aria-label="루트비히 비트겐슈타인, 1930년 크게 보기"><img loading="lazy" width="960" height="1403" src="assets/photos/wittgenstein.jpg" alt="루트비히 비트겐슈타인의 흑백 초상"></button>
+<figcaption>루트비히 비트겐슈타인<small>1930년, <a href="https://commons.wikimedia.org/wiki/File:Ludwig_Wittgenstein.jpg" target="_blank" rel="noreferrer" aria-label="사진 Moritz Nähr, 출처 Wikimedia Commons">사진 Moritz Nähr</a></small></figcaption>
+</figure>
+<figure class="archive squid-freeze mid">
+<button class="zoom" type="button" aria-label="드라마 오징어 게임 시즌 2에서 성기훈이 얼음을 외치는 장면 크게 보기"><img loading="lazy" width="1024" height="576" src="assets/photos/squid-game-freeze.webp" alt="초록색 운동복을 입은 성기훈이 두 손을 앞으로 뻗고 소리치는 장면. 화면 아래 자막은 ‘얼음!’"></button>
+<figcaption>드라마 〈오징어 게임〉 시즌 2(넷플릭스, 2024)의 한 장면</figcaption>
+</figure>
+<figure class="archive oz-lion later">
+<button class="zoom" type="button" aria-label="『오즈의 마법사』의 겁쟁이 사자, 1900년 초판 삽화 크게 보기"><img loading="lazy" width="1100" height="1508" src="assets/photos/oz-lion.webp" alt="도로시가 겁쟁이 사자를 꾸짖고 양철 나무꾼과 허수아비, 토토가 곁에 있는 채색 삽화"></button>
+<figcaption>『오즈의 마법사』의 겁쟁이 사자<small>1900년 초판, <a href="https://commons.wikimedia.org/wiki/File:Cowardly_lion2.jpg" target="_blank" rel="noreferrer" aria-label="그림 W. W. Denslow, 출처 Wikimedia Commons">그림 W. W. Denslow</a></small></figcaption>
+</figure>
+</aside>
+</div>
+
+<div class="row">
+<div class="copy">
+<p>비트겐슈타인에 관한 글을 더 읽다가, 그의 생각이 word2vec이라는 기술로 이어진다고 설명한 글을 봤습니다. word2vec은 컴퓨터가 단어의 의미를 배우게 하는 방법인데, 사전처럼 뜻풀이를 알려 주지 않습니다. 그 대신 방대한 글을 읽히고, 각 단어가 어떤 단어들과 함께 쓰이는지를 보게 합니다.</p>
+<p>예를 들어 ‘커피’와 ‘홍차’는 둘 다 ‘마시다’, ‘따뜻한’, ‘잔’ 같은 말과 자주 함께 나옵니다. 컴퓨터는 커피와 홍차가 무엇인지 몰라도, 쓰이는 자리가 비슷하다는 것을 보고 두 단어를 비슷한 숫자로 나타냅니다. 단어마다 붙는 이 숫자 수백 개의 묶음을 벡터라고 부릅니다. 말의 의미를 알고 싶으면 그 말이 어떻게 쓰이는지 보라던 비트겐슈타인의 말을, 컴퓨터가 그대로 따르는 셈이었습니다.</p>
+<p>이 이야기를 들은 교수님의 추천으로 제 인생을 바꾼 책을 만났습니다. 바로 이기창 님의 『한국어 임베딩』입니다. 책에 실린 코드를 따라 치면서 3, 4학년 동안 코딩을 공부했습니다.</p>
+</div>
+<aside>
+<figure class="archive korean-embeddings"><button class="zoom" type="button" aria-label="이기창, 『한국어 임베딩』 크게 보기"><img loading="lazy" width="1050" height="1400" src="assets/photos/korean-embeddings.webp" alt="이기창, 『한국어 임베딩』"></button><figcaption>이기창, 『한국어 임베딩』</figcaption></figure>
+</aside>
+</div>
+
+<div class="row">
+<div class="copy">
+<p id="finger">가장 흥미로웠던 것은 <strong>말의 의미를 숫자로 옮길 수 있다</strong>는 점이었습니다. word2vec은 단어마다 숫자 묶음을 하나만 붙입니다. 그 뒤에 나온 모델은 문맥까지 반영해서, 같은 단어라도 앞뒤에 오는 말에 따라 숫자가 달라집니다. 아래 두 문장에 쓰인 ‘아픈’이 그렇습니다.</p>
+</div>
+<figure id="finger-vectors" aria-label="문맥에 따라 달라지는 ‘아픈’의 벡터">
+<div class="word-example">
+<p>공을 잘못 받은 저는 <strong>아픈</strong> 새끼손가락에 얼음을 댔습니다.</p>
+<div class="word-vector"><b>아픈</b><span aria-hidden="true">→</span><samp>[-0.0089, -0.0924, 0.0164, …]</samp></div>
+</div>
+<div class="word-example">
+<p>자식들 중에 유독 속을 썩인 제가 어머니한테는 <strong>아픈</strong> 새끼손가락이었습니다.</p>
+<div class="word-vector"><b>아픈</b><span aria-hidden="true">→</span><samp>[-0.0092, -0.0676, 0.0284, …]</samp></div>
+</div>
+<figcaption>다국어 MiniLM 모델로 계산한 ‘아픈’의 숫자 384개 가운데 앞의 세 개</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<div class="copy">
+<p>이런 상상도 했습니다. 하고 싶은 말을 숫자로 바꿔 상대의 뇌에 바로 전할 수 있다면, 말이 잘못 전해져서 생기는 오해가 줄어들 것 같았습니다. 가령 ‘배는 고픈데 다이어트 때문에 먹고 싶지는 않고, 메뉴에 따라서는 또 모르겠고, 네가 같이 먹자고 하면 먹을 것 같은’ 기분까지 그대로 전할 수 있을 테니 말입니다. (다만 그렇게 되면 세상이 재미없어질 것 같습니다. 시를 읽는 것도요.)</p>
+</div>
+<aside>
+<figure class="mind-link"><img src="assets/mind-to-mind.webp" width="1774" height="887" loading="lazy" alt="두 뇌 사이로 주황색 신호가 오가는 상상도"></figure>
+</aside>
+</div>
+
+<div class="row">
+<div class="copy">
+<p>졸업논문에서는 당시 사회적 논란이 됐던 챗봇 ‘이루다’를 다뤘습니다. 궁금했던 것은 이루다의 말에 의미가 있는지였습니다. 의미가 없는 말이라면 법적인 잣대조차 댈 수 없기 때문입니다. 그래서 이루다의 말을 사람의 말처럼 언어학으로 분석할 수 있는지를 후기 비트겐슈타인의 관점에서 따져 봤습니다.</p>
+<p>논문에서는 말의 의미가 그 말이 쓰이는 <strong>맥락</strong>에서 나온다고 정리했습니다. 이루다에게 사랑이 뭐냐고 물으면 그럴듯한 답이 돌아왔습니다. 하지만 사람은 사랑하고 고백하고 거절도 당하면서 ‘사랑’이라는 말의 쓰임을 익힙니다. 이루다는 미리 모아 둔 답변 가운데 확률이 높은 것을 골라 보냈을 뿐, 그런 맥락 안에서 말을 써 본 적이 없습니다. 그래서 이루다의 말을 분석하는 일은 언어학이 아니라 공학의 영역이라고 결론을 냈습니다.</p>
+</div>
+<aside>
+<div class="degree-pages" id="degree-pages">
+<figure class="archive degree-title">
+<button class="zoom" type="button" aria-label="학부 졸업논문 표지 크게 보기"><img width="1389" height="1963" loading="lazy" src="assets/photos/degree-cover.png" alt="챗봇 ‘이루다’의 언어학적 분석 가능 유무 판단 – 후기 비트겐슈타인을 중심으로"></button>
+<figcaption>학부 졸업논문<small><time datetime="2021">2021년</time></small></figcaption>
+</figure>
+<figure class="archive degree-conclusion">
+<button class="zoom" type="button" aria-label="학부 졸업논문 19쪽 결론 크게 보기"><img width="1389" height="1963" loading="lazy" src="assets/photos/degree-p19.png" alt="후기 비트겐슈타인의 언어게임을 토대로 당시 챗봇 이루다의 언어를 분석한 학부 졸업논문 결론"></button>
+<figcaption>결론<small>19쪽</small></figcaption>
+</figure>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="chapter wrap" id="service">
+<div class="row">
+<div class="copy">
+<h2><span class="period">2022–2024</span><span class="subject" lang="en">Service</span><span class="chapter-name">장교 복무</span></h2>
+<p>군 복무는 주도적으로 일해 보고 싶어서 장교를 택했습니다. 2022년 2월에 대학을 졸업하고, 3월 1일 육군 공보정훈장교로 임관했습니다.</p>
+<p>맡은 일은 부대 홍보와 장병 정신교육, 언론 대응이었습니다. 훈련이 있는 날에는 현장에서 사진을 찍고 훈련 통제를 보좌했으며, 훈련이 끝난 뒤에는 언론에 대응했습니다.</p>
+</div>
+<aside>
+<div class="training-pair">
+<figure class="archive service-training"><button class="zoom" type="button" aria-label="전차포 훈련 당시 크게 보기"><img loading="lazy" width="1800" height="1350" src="assets/photos/service-training.webp" alt="전차포 훈련 당시 동료와 함께 찍은 사진"></button><figcaption>전차포 훈련 당시<small><time datetime="2022">2022년</time></small></figcaption></figure>
+<figure class="archive field-photo">
+<button class="zoom" type="button" aria-label="직접 찍은 전차 사격 사진 크게 보기"><img loading="lazy" width="1050" height="794" src="assets/photos/tank-firing.jpg" alt="눈 덮인 훈련장에서 전차가 포를 쏘는 순간을 위에서 찍은 사진"></button>
+<figcaption>직접 찍은 전차 사격 사진<small>2024년 1월 보도, 출처 육군 인스타그램</small></figcaption>
+</figure>
+</div>
+</aside>
+</div>
+
+<div class="row">
+<div class="copy">
+<p>전역한 뒤에 무엇을 할지는 임관하기 전에 이미 정해 두었습니다. 말의 의미를 숫자로 옮기는 일을 언어학과 접목해 더 공부하고 싶어서, 인공지능 대학원에 가기로 했습니다.</p>
+<p>문제는 수학이었습니다. 『한국어 임베딩』의 코드를 따라 치면 단어 사이의 유사도까지 나왔지만, 정작 저는 벡터가 무엇인지 설명하지 못했습니다. 그래서 복무를 시작하자마자 『프리드버그 선형대수학』과 『Mathematics for Machine Learning』으로 수학을 공부했습니다. Coursera에서 Andrew Ng 교수의 머신러닝 강의 등도 함께 들었습니다.</p>
+</div>
+<aside>
+<div class="study-pair">
+<figure class="archive math-study capture">
+<button class="zoom" type="button" aria-label="복무 중 수학 공부 사진과 촬영 정보 크게 보기"><img loading="lazy" width="1179" height="2099" src="assets/photos/math-study.webp" alt="노트북의 수학 강의와 태블릿 필기, 사진 앱의 촬영 정보"></button>
+<figcaption>수학 공부<small><time datetime="2023-01">2023년 1월</time></small></figcaption>
+</figure>
+<figure class="archive linear-algebra"><button class="zoom" type="button" aria-label="선형대수학과 머신러닝 교재 크게 보기"><img loading="lazy" width="1050" height="1400" src="assets/photos/linear-algebra.webp" alt="선형대수학과 머신러닝 교재"></button><figcaption>선형대수학과 머신러닝 교재</figcaption></figure>
+</div>
+</aside>
+</div>
+
+<div class="row weave">
+<div class="copy">
+<p id="glove" class="fig-here">당직 근무지에는 보안 때문에 개인 전자기기를 가지고 들어갈 수 없었습니다. 그래서 읽고 싶은 논문을 미리 출력해 <strong>파일철</strong>에 넣어 다녔습니다. 수식 하나를 이해하려고 선형대수학 책을 펴면 거기서 또 모르는 것이 나와서, 한 달에 한 편 읽을까 말까 했습니다. (지금 와서 보니 대견하면서도, 정말 비효율적인 공부법이었던 것 같습니다.)</p>
+<p>2024년 6월 30일에 전역했고, 두 달 뒤인 9월 1일 중앙대학교 대학원 AI학과에 입학했습니다. 김영빈 교수님의 지능형정보처리연구실(IIPL)에 들어가, 졸업논문에서 공학의 영역이라고 적었던 그 공학을 직접 공부하게 됐습니다.</p>
+</div>
+<aside>
+<div class="paper-pair">
+<figure class="archive paper-binder"><button class="zoom" type="button" aria-label="복무 중 들고 다닌 논문 파일철 크게 보기"><img loading="lazy" width="1440" height="1920" src="assets/photos/paper-binder.webp" alt="형광펜으로 표시하고 여백에 필기한 논문이 꽂힌 파일철"></button><figcaption>논문 파일철</figcaption></figure>
+<figure class="archive printed-paper"><button class="zoom" type="button" aria-label="GloVe: Global Vectors for Word Representation 크게 보기"><img loading="lazy" width="1050" height="1400" src="assets/photos/printed-paper.webp" alt="GloVe: Global Vectors for Word Representation"></button><figcaption>출력해 읽은 GloVe 논문</figcaption></figure>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="chapter wrap" id="lab">
+<div class="row weave">
+<div class="copy">
+<h2><span class="period">2024–2027년 2월 (예정)</span><span class="subject" lang="en">Research</span><span class="chapter-name">AI 대학원</span></h2>
+<p class="fig-here">대학원에서는 LLM의 활용을 연구했습니다. 연구 주제는 그때그때 재미있고 궁금한 것에서 골랐습니다. LLM을 가지고 놀다가 이상하다 싶은 점이 보이면 그것을 파고드는 식이었습니다. 그렇게 다룬 것이 시, 방언, 소설, 옛 사진입니다.</p>
+<article class="study" id="form">
+<h3>시 연구 <a href="https://aclanthology.org/2026.findings-emnlp.337/" target="_blank" rel="noreferrer" title="Detecting and Guiding LLM-Generated Korean Poetry with Interpretable Form-level Features">Findings of EMNLP 2026</a></h3>
+<p>LLM이 쓴 한국어 시는 행만 나눈 산문처럼 읽힐 때가 많습니다. 사람이 쓴 시와 어디가 다른지를 분량, 행을 끝맺는 방식, 행 길이의 변화, 맞춤법이라는 형식 면에서 살펴봤습니다. 여기서 찾은 특징만으로 LLM의 시를 판별하는 모델을 만들었고, 학습에 쓰지 않은 LLM이 쓴 시까지 기존 방법보다 잘 가려냈습니다. 같은 특징을 지침으로 받은 LLM의 시는 지침 없이 쓴 시보다 전문가들에게 좋은 평을 받았습니다.</p>
+</article>
+<article class="study" id="dialect">
+<h3>방언 연구 <a href="https://aclanthology.org/2026.lrec-1.256/" target="_blank" rel="noreferrer" title="Steering LLMs toward Korean Local Speech: Iterative Refinement Framework for Faithful Dialect Translation">LREC 2026</a></h3>
+<p>LLM에 표준어 문장을 방언으로 옮기게 하면 잘 해내지 못합니다. 그런데 기존 평가 지표는 정답 문장과 낱말이 얼마나 겹치는지를 세는 방식이라, 표준어 원문을 거의 그대로 내놓아도 점수가 높게 나왔습니다. 그래서 목표한 방언으로 실제로 옮겨졌는지를 재는 지표를 제안하고, 번역 결과가 어느 지역 방언인지를 판별기로 확인한 뒤 그 결과를 LLM에 알려 주고 다시 고쳐 쓰게 하는 절차를 만들었습니다.</p>
+</article>
+<article class="study" id="narrative">
+<h3>서사 일관성 연구 <a href="https://doi.org/10.1109/ACCESS.2026.3710595" target="_blank" rel="noreferrer" title="Narrative Consistency in Large Language Model-Generated Stories: A Survey">IEEE Access 2026</a></h3>
+<p>LLM으로 긴 소설을 써 보니 앞에서 정한 사실이나 인물 관계가 뒤에서 어긋나는 일이 잦았습니다. 검은 머리였던 주인공이 아무 맥락 없이 갑자기 파란 머리가 되는 식입니다. 그래서 이런 어긋남이 얼마나 생기는지 재는 벤치마크를 만들고 있었습니다. 그런데 논문 접수를 일주일 앞두고, 웬걸! <a href="https://aclanthology.org/2026.findings-acl.410/" target="_blank" rel="noreferrer" title="Lost in Stories: Consistency Bugs in Long Story Generation by LLMs">똑같은 연구</a>가 arXiv에 올라온 것을 확인했습니다. (인생 Top&nbsp;5의 좌절을 맛보았습니다.) 그 경험을 살려, 관련 연구를 한데 정리하는 서베이 논문을 썼습니다. 기존 연구들을 분석해, 어긋남이 어떤 유형으로 나타나는지 분류했습니다.</p>
+</article>
+</div>
+<aside class="sticky">
+<figure class="archive grad-lab capture">
+<button class="zoom" type="button" aria-label="오전 3시에 찍힌 사진과 촬영 정보 크게 보기"><img loading="lazy" width="1179" height="1713" src="assets/photos/grad-lab-soft.jpeg" alt="모니터 두 대 앞에서 이마를 짚고 앉아 있는 모습과 사진 앱의 촬영 정보"></button>
+<figcaption>대학원 마무리 무렵<small><time datetime="2026-07-17T03:01">2026년 7월 17일 오전 3시</time> (COLM rebuttal 중이었는데… 결국 6655로 reject 됐습니다 😢)</small></figcaption>
+</figure>
+</aside>
+</div>
+
+<div class="row tight weave">
+<div class="copy">
+<article class="study fig-here" id="anachronism">
+<h3>시대착오 연구 <a href="https://arxiv.org/pdf/2611.21292" target="_blank" rel="noreferrer" title="AnachroBench: Evaluating Historical Consistency in Large Vision-Language Models">arXiv 2026</a></h3>
+<p>사극에 그 시대에 없던 물건이 찍히면 ‘옥에 티’라고 합니다. 사진을 보고 답하는 LLM도 옥에 티를 찾아내는지 시험했습니다. 19세기 말에서 20세기 초에 찍힌 옛 사진에 도로용 라바콘 같은 요즘 물건을 넣고, 사진이 그 시대에 맞는지 물었습니다. 라바콘을 넣은 사진에서 LLM들은 열에 아홉 번 넘게 라바콘을 알아봤습니다. 그런데 알아보고도 그 사진이 시대에 맞지 않는다고 답한 것은 다섯 번에 한 번꼴이었습니다.</p>
+</article>
+<p>소재는 달랐지만 돌아보면 네 연구에서 본 것은 같았습니다. LLM은 그럴듯하게 쓰고 답하지만, <strong>맥락</strong>까지 맞추지는 못할 때가 많았습니다. 맞춰야 했던 것은 시에서는 형식, 방언에서는 지역, 소설에서는 앞서 쓴 내용, 옛 사진에서는 시대였습니다. ‘얼음’을 외칠 줄 아는 것과 몇 번째 얼음까지 외칠 수 있는지 아는 것은 다른 일입니다.</p>
+</div>
+<aside>
+<figure class="archive gaksital">
+<button class="zoom" type="button" aria-label="드라마 각시탈의 옥에 티 크게 보기"><img loading="lazy" width="519" height="316" src="assets/photos/gaksital.png" alt="일제강점기를 배경으로 한 드라마 〈각시탈〉의 천장에 현대식 에어컨이 보이는 장면"></button>
+<figcaption>드라마 〈각시탈〉(KBS, 2012)의 한 장면<small>배경은 일제강점기인데 천장에 에어컨이 달려 있습니다.</small></figcaption>
+</figure>
+</aside>
+</div>
+
+</section>
+
+<section class="chapter wrap" id="finance">
+<div class="row weave">
+<div class="copy">
+<h2><span class="period">2026–현재</span><span class="subject" lang="en">Finance</span><span class="chapter-name">금융 AI</span></h2>
+<p>LLM이 그럴듯하게 답하면서도 맥락은 놓치는 문제를, 연구실 밖에서도 만났습니다. 대학교 1학년 때부터 시작한 주식 투자에서였습니다. 주가가 내린 기업을 LLM에 분석해 달라고 하면, 이미 내린 주가를 기준으로 삼아 왜 내릴 만했는지를 뒤늦게 설명하는 답만 돌아왔습니다.</p>
+<p id="expectations" class="fig-here">오래 지켜보던 일본 회사 후지쿠라를 두고는 다르게 물어봤습니다. 후지쿠라는 데이터센터에 들어가는 광케이블을 만듭니다. 2026년 5월 14일, 이 회사가 한 해 실적을 알리는 결산 공시를 내자 주가가 급락했습니다. 지난 회계연도에 20.7% 늘었던 매출이 새 회계연도에는 5.1% 늘어나는 데 그친다는 전망이 실려 있었습니다.</p>
+<p>궁금한 것은 하나였습니다. <strong>광케이블을 사겠다는 곳이 줄어든 걸까, 사겠다는 곳은 많은데 그만큼 만들어 내기가 어려운 걸까.</strong> 같은 숫자라도 어떤 맥락에서 나왔느냐에 따라 의미가 달라집니다.</p>
+<p>그래서 LLM에 이 공시를 주면서 수요와 생산을 나눠서 읽어 달라고 요청했습니다. 그러자 LLM은 공시의 이 대목을 짚었습니다.</p>
+<figure class="outlook">
+<blockquote cite="https://www2.jpx.co.jp/disc/58030/140120260514532598.pdf#page=5">
+<p>정보통신 사업 부문에서 광케이블 생산을 급격히 늘리면서 수소 등 일부 원재료 조달이 따라가지 못할 우려가 있어 그 영향을 보수적으로 반영했습니다. 다만 트럼프 관세 환급과 데이터센터용 강한 수요가 계속되는 데 힘입어 실적은 호조를 이어 갈 전망입니다.</p>
+<p class="original" lang="ja">情報通信事業部門において光ケーブルの急峻な増産により、水素等の一部の原材料調達が追いつかなくなる懸念があり、この影響を保守的に見込んでいるものの、トランプ関税の還付、データセンタ向けの強い需要が継続することを背景に、好調な業績で推移する見通しであります。</p>
+</blockquote>
+<figcaption>후지쿠라 결산 공시의 ‘향후 전망’에서 <a href="https://www2.jpx.co.jp/disc/58030/140120260514532598.pdf#page=5" target="_blank" rel="noreferrer" aria-label="일본거래소에 공시된 후지쿠라 결산 원문 PDF 5쪽 열기">원문 5쪽 보기</a></figcaption>
+</figure>
+<p class="later-here">수요는 여전히 강하고, 전망을 보수적으로 잡은 것은 원재료 조달 우려 때문이라는 내용입니다. 수요가 꺾인 것이 아니니 회사가 전망을 지나치게 낮게 잡았다고 보고 주식을 샀습니다. 산 지 일주일 만에 주가가 목표가에 닿아 팔았습니다. 운이 좋았습니다.</p>
+<p>그전과 달라진 것은 <strong>어디에 무게를 두고 읽을지</strong>를 LLM에 알려 줬다는 것 하나였습니다. 같은 글도 어느 대목을 짚느냐에 따라 다르게 읽힌다는 점에서, 시를 합평하던 때와 닮은 일이었습니다.</p>
+<p>이 일을 계기로 금융 AI에 더 관심을 두게 됐습니다. 증권 데이터는 대학원 때부터 다뤄 보고 싶었지만, 여러 기업의 과거 실적 추정치와 당시의 리포트를 연구에 쓸 만큼 모으기가 어려웠습니다.</p>
+<p>그런 데이터가 모여 있는 곳이 금융정보업체 에프앤가이드(FnGuide)였습니다. 증권사 리포트와 뉴스, 기업의 재무 데이터를 함께 놓고, 기업마다 또 시기마다 LLM이 어떤 정보에 무게를 둬야 하는지 직접 실험해 보고 싶어서 지원했습니다. 2026년 9월 1일부터 <strong>에프앤가이드에서 AI 연구원으로 일하고 있습니다.</strong> 지금은 같은 말도 맥락에 따라 다르게 해석되는 문제를 다루며, LLM이 그 차이를 분명하게 가려내도록 하는 데 집중하고 있습니다.</p>
+</div>
+<aside class="sticky">
+<figure class="archive fujikura-chart">
+<button class="zoom" type="button" aria-label="후지쿠라 주가 차트 크게 보기"><span class="chart-crop"><img loading="lazy" width="585" height="542" src="assets/photos/fujikura-chart.jpg" alt="후지쿠라의 6개월 주가 차트. 5월 중순에 급락했다가 6월 하순에 다시 오른다"></span></button>
+<figcaption>후지쿠라 6개월 주가</figcaption>
+</figure>
+<figure class="archive fujikura-trade capture later">
+<button class="zoom" type="button" aria-label="후지쿠라 매매 기록 크게 보기"><img loading="lazy" width="960" height="147" src="assets/photos/fujikura-trade-masked.png" alt="매도 시점에 캡처한 후지쿠라 매매 기록. 수익률 63.44%"></button>
+<figcaption>후지쿠라 매매 기록<small>매도 시점의 캡처입니다.</small></figcaption>
+</figure>
+</aside>
+</div>
+</section>
+
+<section class="ending"><div class="wrap">
+<div class="ending-copy"><h2 lang="en">Synchronizer<span>.</span></h2>
+<p class="ending-note">수동 변속기에는 싱크로나이저라는 장치가 있습니다. 서로 다른 속도로 도는 두 부품이 맞물리기 전에, 그 사이에 있는 얇은 링이 둘의 속도를 맞춰 줍니다.</p>
+<p>사람과 AI 사이에서 맥락을 맞춥니다.</p></div>
+<figure class="bridge"><picture><source media="(max-width: 740px)" srcset="assets/bridge-compact.svg" width="700" height="210"><img src="assets/bridge.svg" width="960" height="210" alt="사람과 AI를 잇는 싱크로나이저"></picture>
+<svg viewBox="0 0 960 210" aria-hidden="true" class="signal wide">
+<defs>
+<pattern id="twist-w" width="9" height="18" y="96" patternUnits="userSpaceOnUse"><path d="M1.5 18L7.5 0" stroke="#faf8f1" stroke-width=".8" opacity=".6"/></pattern>
+<clipPath id="shaft-wl"><rect x="257" y="96" width="160" height="18"/></clipPath>
+<clipPath id="shaft-wr"><rect x="543" y="96" width="160" height="18"/></clipPath>
+<radialGradient id="halo-w"><stop offset="0" stop-color="#ff792e" stop-opacity=".5"/><stop offset=".55" stop-color="#ff792e" stop-opacity=".16"/><stop offset="1" stop-color="#ff792e" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse class="halo" cx="482" cy="105" rx="52" ry="66" fill="url(#halo-w)"/>
+<g clip-path="url(#shaft-wl)"><rect class="twist slow" x="167" y="96" width="250" height="18" fill="url(#twist-w)"/></g>
+<g clip-path="url(#shaft-wr)"><rect class="twist fast" x="453" y="96" width="250" height="18" fill="url(#twist-w)"/></g>
+<path class="mark" pathLength="100" d="M488 68a14 37 0 1 1 0 74a14 37 0 1 1 0-74"/>
+<circle class="pulse" cx="250" cy="105" r="6"/>
+<circle class="pulse back" cx="710" cy="105" r="6"/>
+</svg>
+<svg viewBox="130 0 700 210" aria-hidden="true" class="signal compact">
+<defs>
+<pattern id="twist-c" width="9" height="18" y="96" patternUnits="userSpaceOnUse"><path d="M1.5 18L7.5 0" stroke="#faf8f1" stroke-width=".8" opacity=".6"/></pattern>
+<clipPath id="shaft-cl"><rect x="367" y="96" width="50" height="18"/></clipPath>
+<clipPath id="shaft-cr"><rect x="543" y="96" width="50" height="18"/></clipPath>
+<radialGradient id="halo-c"><stop offset="0" stop-color="#ff792e" stop-opacity=".5"/><stop offset=".55" stop-color="#ff792e" stop-opacity=".16"/><stop offset="1" stop-color="#ff792e" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse class="halo" cx="482" cy="105" rx="52" ry="66" fill="url(#halo-c)"/>
+<g clip-path="url(#shaft-cl)"><rect class="twist slow" x="277" y="96" width="140" height="18" fill="url(#twist-c)"/></g>
+<g clip-path="url(#shaft-cr)"><rect class="twist fast" x="453" y="96" width="140" height="18" fill="url(#twist-c)"/></g>
+<path class="mark" pathLength="100" d="M488 68a14 37 0 1 1 0 74a14 37 0 1 1 0-74"/>
+<circle class="pulse" cx="362" cy="105" r="6"/>
+<circle class="pulse back" cx="598" cy="105" r="6"/>
+</svg></figure>
+<a href="#top">처음으로</a></div></section>
+</main>
+<dialog id="viewer" aria-label="사진 크게 보기"><div class="tools"><button type="button" class="scale" hidden aria-label="크게 보기">+</button><button type="button" class="close" aria-label="닫기">×</button></div><div class="image-window"><img alt=""></div>
+<p class="image-meta"></p>
+</dialog>
+</body></html>

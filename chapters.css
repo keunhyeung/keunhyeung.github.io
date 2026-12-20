@@ -1,0 +1,340 @@
+/* Chapter layouts
+   A chapter is a column of rows. Each row keeps a passage beside the figures it mentions.
+   On one column a figure follows its passage. A row marked weave goes further and places
+   its figures right after the paragraph marked fig-here. */
+.chapter {
+  --body: clamp(17px, 1.35vw, 19px);
+  padding-block: clamp(42px, 4.7vw, 84px);
+  border-bottom: 1px solid var(--rule);
+}
+.chapter .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, .88fr);
+  column-gap: clamp(46px, 7.2vw, 116px);
+  align-items: start;
+}
+.chapter .row + .row { margin-top: clamp(30px, 2.8vw, 42px); }
+.chapter .copy, .chapter aside, .chapter figure { min-width: 0; }
+.chapter .copy { grid-column: 1; }
+/* Every figure starts at the left edge of the right column, whatever its width. */
+.chapter aside {
+  grid-column: 2;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: clamp(18px, 2vw, 28px);
+}
+.chapter aside > * { width: 100%; }
+/* Figures line up with the first line of text, not with the top of its line box. */
+.chapter .row:not(:first-child) > aside { padding-top: 8px; }
+.chapter aside.sticky { position: sticky; top: calc(var(--timeline-offset, 126px) + 12px); }
+@media (max-height: 640px) { .chapter aside.sticky { position: static; } }
+.chapter h2 { margin-bottom: clamp(24px, 2.7vw, 46px); }
+.chapter .copy > p, .study p {
+  color: #ccc;
+  font: 400 var(--body)/1.78 var(--sans);
+  letter-spacing: -.022em;
+  /* Both edges of the body text are aligned, and a line may end inside a word, as in a printed Korean book.
+     Keeping words whole (keep-all) while aligning both edges leaves wide gaps, most of all on a phone,
+     and pushes brackets such as the ones around book titles away from the words inside them. */
+  text-align: justify;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+/* app.js wraps the end of each paragraph in this, so a paragraph does not end with a stray
+   syllable or two on a line of its own. */
+.chapter .copy .whole { white-space: nowrap; }
+/* app.js wraps a bracket and the character next to it in this, so aligning both edges does not open a gap there. */
+.chapter .copy .piece { display: inline-block; }
+/* The name and the word this site is named after are never split across two lines. */
+#greeting .copy strong { white-space: nowrap; }
+.chapter .copy > p + p { margin-top: .95em; }
+.chapter .copy > figure { margin-block: clamp(22px, 2.2vw, 32px); }
+.chapter .copy strong { color: var(--ink); font-weight: 650; }
+.chapter .copy strong.accent { color: var(--accent); }
+.chapter .copy p a, .reading-pair small a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+.chapter a:hover { color: var(--accent); }
+.zoom, .book-frame {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #171719;
+  color: var(--ink);
+  overflow: hidden;
+  text-align: left;
+}
+.zoom { cursor: zoom-in; }
+.zoom img, .book-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .25s ease;
+}
+.zoom:hover img, .book-frame:hover img { transform: scale(1.025); }
+.zoom::after {
+  content: "+";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: #111113e8;
+  color: #f6f4ef;
+  border: 1px solid #555;
+  font: 17px/1 var(--mono);
+  pointer-events: none;
+}
+/* A caption names the picture on its first line. A date or a note sits on its own line below. */
+.chapter figcaption {
+  padding-top: 9px;
+  color: var(--ink);
+  font: 500 13px/1.55 var(--sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.chapter figcaption small, .chapter figcaption time {
+  color: var(--muted);
+  font: 400 12px/1.6 var(--sans);
+}
+.chapter figcaption small a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+.chapter figcaption small { display: block; }
+
+/* Greeting: between the first screen and the first chapter, with the masked business card. */
+#greeting .row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 4.8vw, 72px); align-items: center; }
+/* Two separate pictures of the same height with a clear gap. The portrait is a cut-out, so it gets its own backdrop. */
+#greeting aside { grid-template-columns: 784fr 1424fr; gap: clamp(14px, 1.7vw, 24px); align-items: stretch; }
+#greeting .portrait { position: relative; }
+#greeting .portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  border-radius: 5px;
+  background: linear-gradient(#4b515b, #24272d);
+}
+#greeting .business-card { position: relative; }
+#greeting .business-card .zoom { border-radius: 5px; }
+/* The top right corner of the card is blank, so the button covers nothing there. */
+#greeting .business-card .zoom::after { top: 8px; bottom: auto; }
+#greeting .copy > .hello {
+  text-align: left;
+  word-break: keep-all;
+  color: var(--ink);
+  font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* School: the book, the reading log and two awards as one block of four. */
+.reading-pair, .awards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 20px);
+  align-items: start;
+}
+.book-frame, .reading-log .zoom, .korean-embeddings .zoom {
+  display: grid;
+  place-items: center;
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: 4/5;
+  padding: 6%;
+  background: #242426;
+}
+.book-frame img, .reading-log .zoom img, .korean-embeddings .zoom img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px #0006);
+}
+.awards .zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1/1.1;
+  background: radial-gradient(ellipse at 50% 35%, #f7f3ea, #e4ded1);
+  isolation: isolate;
+}
+.awards .zoom::before {
+  content: "";
+  position: absolute;
+  inset: 20% 19% 12%;
+  background: #36260d47;
+  filter: blur(12px);
+  z-index: -1;
+}
+.awards .zoom img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  object-fit: initial;
+  background: none;
+  filter: contrast(1.09) brightness(1.055);
+}
+.award-plaque .zoom img {
+  width: 184%; left: -51%; top: 49%;
+  transform: translateY(-46%);
+  clip-path: polygon(45.2% 7%,65.4% 6.8%,78.4% 32%,76.9% 65%,64% 86.3%,45.3% 87%,32.6% 67%,31.4% 33%);
+}
+.award-certificate .zoom img {
+  width: 85%; left: 1%; top: 50%;
+  transform: translateY(-50%) rotate(-1deg);
+  clip-path: polygon(18.4% 20.5%,91.3% 19.7%,98.4% 80.3%,17.3% 81.1%);
+}
+.award-plaque .zoom:hover img { transform: translateY(-46%) scale(1.025); }
+.award-certificate .zoom:hover img { transform: translateY(-50%) rotate(-1deg) scale(1.025); }
+.awards figcaption b { color: var(--accent); font-weight: 650; }
+#school aside { justify-self: start; width: 100%; max-width: 340px; }
+
+/* College */
+#college .poem-photo { max-width: 460px; }
+#college .poem-photo .zoom::after { bottom: 6px; right: 6px; }
+#college .poem-photo .zoom:hover img { transform: none; }
+/* Three pictures share this column. The drama still starts with the passage, beside the example it
+   belongs to. The portrait and the lion end with it as a pair of one size, beside the quote.
+   The column's width keeps the three no taller than the text at any screen width. */
+@media (min-width: 901px) {
+  #college .row.weave > aside {
+    align-self: stretch;
+    align-content: space-between;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    max-width: 440px;
+  }
+  #college .squid-freeze { grid-area: 1 / 1 / 2 / -1; }
+  #college .wittgenstein { grid-area: 2 / 1; }
+  #college .oz-lion { grid-area: 2 / 2; }
+  /* The portrait takes the plate's shape; it loses a strip of jacket at the bottom. */
+  #college .wittgenstein .zoom { aspect-ratio: 1100/1508; }
+  #college .wittgenstein .zoom img { height: 100%; object-fit: cover; object-position: top; }
+}
+/* The still's frame leaves out the top strip, where the broadcaster's mark is cut off by the edge;
+   the viewer opens the whole file. */
+#college .squid-freeze .zoom { aspect-ratio: 1024/548; }
+#college .squid-freeze .zoom img { height: 100%; object-fit: cover; object-position: bottom; }
+#college .korean-embeddings { max-width: 340px; }
+#college .korean-embeddings .zoom { aspect-ratio: 1.18; padding: 4%; }
+
+/* Service: three pairs of square tiles. The viewer opens each picture whole. */
+#service aside { justify-self: start; width: 100%; max-width: 460px; }
+#service .training-pair, #service .study-pair, #service .paper-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+#service aside .zoom {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: 1;
+  background: #242426;
+}
+#service aside .zoom img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+#service .printed-paper .zoom img { object-position: top; }
+/* The capture starts with a few white rows, so the picture sits a little lower than the top. */
+#service .math-study .zoom img { object-position: 50% 1.2%; }
+/* Keeps the tank and the whole muzzle flash inside the square. */
+#service .field-photo .zoom img { object-position: 72% center; }
+
+/* Phone captures show only the photograph in the page. The viewer opens the whole capture. */
+.capture .zoom:hover img { transform: none; }
+/* The photograph is rows 8 to 973 of the capture. */
+#lab .grad-lab .zoom { aspect-ratio: 1179/962; }
+#lab .grad-lab .zoom img { margin-top: -.85%; }
+
+/* Finance: the chart and the trade record stay beside the story as two white cards. */
+#finance .fujikura-chart, #finance .fujikura-trade { max-width: 460px; }
+.fujikura-chart .zoom, .fujikura-trade .zoom { background: #fff; padding: clamp(7px, .75vw, 10px); }
+/* The page shows the price plot only. The viewer opens the whole chart with its axis and volume. */
+.fujikura-chart .chart-crop { display: block; overflow: hidden; aspect-ratio: 585/262; }
+.fujikura-chart .chart-crop img { margin-top: -27.35%; }
+.fujikura-chart .zoom:hover img, .fujikura-trade .zoom:hover img { transform: none; }
+.fujikura-chart .zoom::after { top: 14px; left: 14px; right: auto; bottom: auto; }
+.fujikura-trade .zoom::after { display: none; }
+
+/* A quoted passage in the text column (Wittgenstein, the disclosure): Korean first, the original below it. */
+.outlook blockquote {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+}
+.outlook blockquote p {
+  color: var(--ink);
+  font: 400 calc(var(--body) - 1px)/1.74 var(--sans);
+  letter-spacing: -.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.outlook blockquote .original {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 400 12.5px/1.7 var(--sans);
+  letter-spacing: 0;
+  word-break: normal;
+}
+.lion blockquote .original { margin-top: 6px; color: #b4b4b8; font-size: 14px; }
+.outlook figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; padding-top: 11px; color: var(--muted); font-weight: 400; }
+.outlook figcaption a { color: var(--ink); }
+.outlook figcaption a, #viewer .image-meta a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+#viewer .image-meta a { display: inline-block; margin-left: .6em; color: var(--accent); }
+
+@media (max-width: 900px) {
+  .chapter { --body: clamp(16px, 2.6vw, 18px); padding-block: clamp(32px, 6vw, 56px); }
+  .chapter .row { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .chapter .copy, .chapter aside { grid-column: 1; }
+  .chapter aside { justify-items: center; }
+  .chapter .row + .row { margin-top: 28px; }
+  .chapter .row > aside { padding-top: 0; }
+  .chapter aside.sticky { position: static; }
+  .chapter h2 { margin-bottom: 20px; }
+  .chapter .copy > p, .study p { line-height: 1.72; }
+  .chapter .copy > p + p { margin-top: .85em; }
+  .chapter .copy > figure { margin-block: 20px; }
+  /* Weave: the text and the figures become items of the row itself, so a figure can sit
+     between two paragraphs. Items keep their source order within the same order value. */
+  .chapter .row.weave { row-gap: 0; }
+  .chapter .row.weave > .copy, .chapter .row.weave > aside { display: contents; }
+  .chapter .row.weave > aside > * { order: 1; justify-self: center; margin-block: 22px 6px; }
+  .chapter .row.weave .fig-here ~ * { order: 2; }
+  .chapter .row.weave > aside > .mid { order: 3; }
+  .chapter .row.weave .mid-here ~ * { order: 4; }
+  .chapter .row.weave > aside > .later { order: 5; }
+  .chapter .row.weave .later-here ~ * { order: 6; }
+  #school aside, #service aside { justify-self: center; max-width: 520px; }
+  #school .reading-pair, #school .awards, #service .paper-pair { max-width: 520px; }
+  /* The card comes right after the first screen, then the greeting. */
+  #greeting .row { grid-template-columns: minmax(0, 1fr); }
+  #greeting .row > aside { order: -1; }
+  #college .poem-photo { max-width: 460px; }
+  #college .wittgenstein, #college .oz-lion { max-width: 260px; justify-self: start; }
+  #college .squid-freeze { max-width: 440px; justify-self: start; }
+  #college .oz-lion { margin-block: 4px 22px; }
+  #college .korean-embeddings { max-width: 460px; }
+  #college .korean-embeddings .zoom { aspect-ratio: 1.55; }
+}
+@media (max-width: 480px) {
+  #greeting .business-card .zoom::after { top: 5px; right: 5px; width: 19px; height: 19px; font-size: 13px; }
+  .reading-pair, .awards { gap: 9px; }
+  .chapter figcaption { font-size: 12.5px; }
+  .chapter .copy > p, .study p { line-height: 1.7; }
+  #college .korean-embeddings .zoom { aspect-ratio: 1.25; }
+  .outlook blockquote { padding-left: 13px; }
+  .outlook blockquote .original { font-size: 12px; }
+  .lion blockquote .original { font-size: 13px; }
+}

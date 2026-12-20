@@ -1,0 +1,83 @@
+#finger, #finger-vectors, #degree-pages {
+  scroll-margin-top: calc(var(--timeline-offset, 95px) + 16px);
+}
+/* The two example sentences sit next to each other inside the text column,
+   no wider than the paragraphs around them, so the numbers are easy to compare. */
+#finger-vectors {
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(22px, 2.2vw, 32px);
+  margin-top: clamp(20px, 2vw, 28px);
+  border-top: 1px solid var(--rule);
+  font: 400 clamp(15px, 1.2vw, 17px)/1.65 var(--sans);
+  letter-spacing: -.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* Each example is a column: the sentence on top, its numbers on the bottom line. */
+.word-example {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 16px;
+  color: #ccc;
+}
+.word-example p { text-wrap: balance; }
+#finger strong, .word-example strong { color: var(--ink); font-weight: 650; }
+.word-example strong {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+.word-vector {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(5px, 2cqw, 12px);
+  margin-top: 9px;
+  color: var(--accent);
+  white-space: nowrap;
+  font-size: clamp(12px, 4.6cqw, 18px);
+}
+.word-vector b { font: 650 1.07em/1.4 var(--sans); }
+.word-vector span { font: 500 1.32em/1 var(--sans); }
+.word-vector samp { font: 500 1em/1.55 var(--mono); letter-spacing: -.03em; }
+@container (max-width: 264px) {
+  .word-vector { flex-wrap: wrap; }
+  .word-vector samp { white-space: normal; }
+}
+#finger-vectors figcaption {
+  grid-column: 1 / -1;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font: 400 12.5px/1.6 var(--sans);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+#degree-pages {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 460px;
+}
+#degree-pages .zoom { background: #fff; border: 1px solid #555; }
+#degree-pages .zoom img { display: block; width: 100%; height: auto; }
+#degree-pages .zoom::after { right: 4px; bottom: 3px; }
+.mind-link { max-width: 340px; }
+.mind-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The last step pushes the picture's own dark ground to black so no box shows around it. */
+  filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(1.22);
+  mix-blend-mode: screen;
+}
+@media (max-width: 900px) {
+  #finger-vectors { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .word-example + .word-example { border-top: 1px solid var(--rule); }
+  .mind-link { max-width: 340px; }
+}
